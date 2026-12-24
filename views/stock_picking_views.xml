@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_picking_form_on_hand" model="ir.ui.view">
+        <field name="name">stock.picking.form.on.hand</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']/list/field[@name='product_uom_qty']" position="before">
+                <field name="on_hand_qty"
+                       string="On Hand"
+                       readonly="1"
+                       decoration-danger="on_hand_qty &lt; product_uom_qty"
+                       column_invisible="parent.picking_type_code != 'internal' or parent.state in ('cancel', 'done')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
